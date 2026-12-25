@@ -34,4 +34,6 @@ node --test test/crypto.test.mjs
 docker compose -f test/compose.yml up -d --wait && node test/e2e.mjs
 ```
 
+디자인만 눌러보는 미리보기는 `node test/preview.mjs <폴더>`로 만듭니다. 쓴 글은 저장되지 않습니다.
+
 두 번째 테스트는 실제 Supabase 로그인 서버와 API를 띄워, 서버로 가는 내용과 데이터베이스 전체에 일기 원문이 없는지 검사합니다. Docker와 Playwright가 필요합니다.
