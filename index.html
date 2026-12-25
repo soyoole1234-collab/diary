@@ -14,6 +14,7 @@
 <meta property="og:description" content="쓴 사람만 읽을 수 있는 웹 다이어리">
 <link rel="icon" href="design/icon.svg">
 <link rel="stylesheet" href="design/theme.css">
+<script src="design/apply.js"></script>
 <script src="vendor/supabase.js" defer></script>
 <script src="app.js" type="module"></script>
 </head>
@@ -81,6 +82,15 @@
     <button type="button" class="link" data-leave>탈퇴하기</button>
   </p>
 </main>
+
+<form id="designs" class="designs" hidden>
+  <fieldset>
+    <legend>디자인 고르기</legend>
+    <label data-design="ink"><span><input type="radio" name="design" value="ink" checked> 파란 잉크</span></label>
+    <label data-design="berry"><span><input type="radio" name="design" value="berry"> 딸기 우유</span></label>
+    <label data-design="night"><span><input type="radio" name="design" value="night"> 밤하늘</span></label>
+  </fieldset>
+</form>
 
 <p id="notice" class="notice" role="alert"></p>
 <footer><a href="privacy.html">개인정보처리방침</a></footer>

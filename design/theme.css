@@ -1,5 +1,8 @@
-/* 임시 디자인입니다. 받은 디자인은 이 파일과 design 폴더의 이미지로만 바꿉니다. */
-:root {
+/* 디자인마다 아래 묶음 하나씩입니다. 새 디자인은 묶음을 하나 추가하고 index.html의 "디자인 고르기"에 한 줄을 넣습니다. */
+:root { --row: 2.25rem; }
+
+:root, [data-design="ink"] {
+  color-scheme: light;
   --paper: #ffffff;
   --desk: #dfe8f7;
   --line: #b9c9e8;
@@ -8,7 +11,41 @@
   --sunday: #b01a34;
   --saturday: #2458c5;
   --marker: #ffe26a;
-  --row: 2.25rem;
+  --hover: #eef3fc;
+  --radius: 0;
+  --sheet: repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--line) calc(var(--row) - 1px) var(--row));
+}
+
+[data-design="berry"] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --desk: #fbdce6;
+  --line: #f3c6d4;
+  --ink: #7a1c40;
+  --soft: #8d4560;
+  --sunday: #b3123f;
+  --saturday: #2d55a8;
+  --marker: #bdeed6;
+  --hover: #fdf0f4;
+  --radius: 1.25rem;
+  --sheet:
+    repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--line) calc(var(--row) - 1px) var(--row)),
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--row) - 1px), var(--line) calc(var(--row) - 1px) var(--row));
+}
+
+[data-design="night"] {
+  color-scheme: dark;
+  --paper: #232b52;
+  --desk: #151a36;
+  --line: #3d4779;
+  --ink: #e8ebff;
+  --soft: #b4bce6;
+  --sunday: #ffa3b1;
+  --saturday: #a3c6ff;
+  --marker: #4b3f96;
+  --hover: #2d3666;
+  --radius: .4rem;
+  --sheet: none;
 }
 
 * { box-sizing: border-box; }
@@ -47,7 +84,7 @@ button:disabled { opacity: .5; cursor: progress; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .help { color: var(--soft); font-size: .9rem; }
-.page { background: var(--paper); border: 2px solid var(--ink); }
+.page { overflow: hidden; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); }
 
 .landing {
   flex: 1;
@@ -55,7 +92,7 @@ button:disabled { opacity: .5; cursor: progress; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
   gap: 3rem;
   align-items: center;
-  width: min(100%, 66rem);
+  width: min(100%, 72rem);
   margin: 0 auto;
 }
 .landing h1 { font-size: clamp(2rem, 5.2vw, 3.4rem); line-height: 1.25; letter-spacing: -.035em; }
@@ -68,6 +105,7 @@ button:disabled { opacity: .5; cursor: progress; }
   padding: 2rem;
   background: var(--paper);
   border: 2px solid var(--ink);
+  border-radius: var(--radius);
 }
 .sheet h1 { font-size: 1.6rem; line-height: 1.35; margin-bottom: 1rem; }
 .sheet form { display: grid; gap: 1rem; margin: 1rem 0; }
@@ -98,7 +136,8 @@ button:disabled { opacity: .5; cursor: progress; }
   font-variant-numeric: tabular-nums;
 }
 .month button span { min-width: 1.7em; padding: 0 .3em; text-align: center; }
-.month button:hover { background: #eef3fc; }
+.month button:hover { background: var(--hover); }
+.month button:focus-visible { outline-offset: -3px; }
 .month .written span { background: var(--marker); font-weight: 700; }
 .month [aria-current] span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
 .month [aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
@@ -114,6 +153,8 @@ button:disabled { opacity: .5; cursor: progress; }
   width: min(100%, 72rem);
   margin: 0 auto;
 }
+.diary .page { border-radius: var(--radius) 0 0 var(--radius); }
+.diary .writing { border-radius: 0 var(--radius) var(--radius) 0; }
 .diary .links { grid-column: 1 / -1; padding-top: .75rem; }
 .writing { display: flex; flex-direction: column; align-self: stretch; margin-left: -2px; padding: .75rem 1.5rem; }
 .writing h2 { font-size: 1.35rem; line-height: 1.4; }
@@ -127,7 +168,9 @@ button:disabled { opacity: .5; cursor: progress; }
   border-radius: 0;
   resize: vertical;
   line-height: var(--row);
-  background: repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--line) calc(var(--row) - 1px) var(--row)) local;
+  background-color: transparent;
+  background-image: var(--sheet);
+  background-attachment: local;
 }
 .writing textarea:focus-visible { outline-offset: 6px; }
 .writing .help { min-height: 1.65em; margin-top: .5rem; }
@@ -135,20 +178,40 @@ button:disabled { opacity: .5; cursor: progress; }
 .notice:empty { display: none; }
 .notice { width: min(100%, 26rem); margin: 1rem auto; padding: .75rem 1rem; background: var(--marker); }
 
-dialog { width: min(92vw, 28rem); padding: 1.75rem; border: 2px solid var(--ink); color: var(--ink); }
-dialog::backdrop { background: rgb(34 51 107 / .55); }
+dialog { width: min(92vw, 28rem); padding: 1.75rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: rgb(20 26 54 / .6); }
 dialog h2 { font-size: 1.35rem; margin-bottom: .5rem; }
 dialog form { margin-top: 1.25rem; }
 .code { margin-top: 1rem; padding: .75rem; background: var(--marker); font-weight: 700; font-size: 1.15rem; text-align: center; overflow-wrap: anywhere; word-break: normal; user-select: all; }
+
+.designs { width: min(100%, 72rem); margin: 2rem auto 0; }
+.designs fieldset { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .75rem; margin: 0; padding: 0; border: 0; }
+.designs legend { padding: 0; margin-bottom: .5rem; font-weight: 700; }
+/* Each label carries its own data-design, so it is drawn in the colors of the design it picks. */
+.designs label { --row: .7rem; overflow: hidden; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--desk); color: var(--ink); cursor: pointer; }
+.designs label::before {
+  content: "";
+  display: block;
+  height: 3.5rem;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--marker), var(--marker)), var(--sheet);
+  background-position: .5rem .5rem, 0 0, 0 0;
+  background-size: 1.4rem 1rem, auto, auto;
+  background-repeat: no-repeat, repeat, repeat;
+}
+.designs span { display: flex; align-items: center; gap: .3rem; min-height: 2.75rem; padding: 0 .5rem; font-size: .9rem; }
+.designs input { flex: none; width: 1rem; height: 1rem; margin: 0; accent-color: var(--ink); }
 
 footer { margin-top: 2rem; text-align: center; font-size: .9rem; color: var(--soft); }
 .policy { width: min(100%, 44rem); margin: 0 auto; padding: 2rem; background: var(--paper); border: 2px solid var(--ink); }
 .policy h2 { margin-top: 2rem; font-size: 1.2rem; }
 .policy ul { padding-left: 1.2rem; }
-.policy mark { background: var(--marker); }
+.policy mark { background: var(--marker); color: inherit; }
 
 @media (max-width: 48rem) {
   .diary { grid-template-columns: minmax(0, 1fr); }
   .writing { margin: -2px 0 0; padding-inline: 1rem; }
+  .diary .page { border-radius: var(--radius) var(--radius) 0 0; }
+  .diary .writing { border-radius: 0 0 var(--radius) var(--radius); }
   .month button { aspect-ratio: 1 / .9; }
 }

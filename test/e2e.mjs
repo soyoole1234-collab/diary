@@ -110,6 +110,20 @@ try {
   assert.match(await page.locator('#month [aria-current]').getAttribute('aria-label'), /일기 있음/)
   step('쓴 글이 저장되고 새로고침해도 남는다')
 
+  const looks = new Set()
+  for (const label of await page.locator('#designs label').all()) {
+    await label.click()
+    looks.add(await page.evaluate(() => getComputedStyle(document.body).backgroundColor))
+  }
+  assert.equal(looks.size, await page.locator('#designs label').count(), 'every design needs its own block in theme.css')
+  const picked = await page.locator('#designs :checked').inputValue()
+  await page.reload()
+  await opened(page)
+  assert.equal(await page.locator('#designs :checked').inputValue(), picked)
+  assert.equal(await page.locator('html').getAttribute('data-design'), picked)
+  assert.equal(await page.locator('#editor').inputValue(), secret)
+  step('디자인을 고르면 바로 바뀌고 새로고침해도 남는다')
+
   const days = page.locator('#month button')
   const today = new Date().getDate() - 1
   const other = today === 0 ? 1 : 0

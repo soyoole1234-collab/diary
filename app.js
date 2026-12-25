@@ -32,6 +32,7 @@ const notify = (text) => { $('notice').textContent = text }
 
 function show(id) {
   for (const main of document.querySelectorAll('main')) main.hidden = main.id !== id
+  $('designs').hidden = id !== 'landing' && id !== 'diary'
   notify('')
 }
 
@@ -70,6 +71,15 @@ function showRecoveryCode(code) {
 onClick($('copy'), async () => {
   await navigator.clipboard.writeText($('recovery-code').textContent)
   $('copy').textContent = '복사했어요'
+})
+
+// ---------- 디자인 ----------
+
+// shortcut: the choice stays on this device, save it with the account if people want it on every device
+const { design } = $('designs').elements
+design.value = document.documentElement.dataset.design
+$('designs').addEventListener('change', () => {
+  localStorage.design = document.documentElement.dataset.design = design.value
 })
 
 // ---------- 로그인과 가입 ----------
