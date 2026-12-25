@@ -1,0 +1,11 @@
+on: pull_request
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test test/crypto.test.mjs
+      - run: npm install --no-save playwright && npx playwright install chromium
+      - run: docker compose -f test/compose.yml up -d --wait
+      - run: node test/e2e.mjs

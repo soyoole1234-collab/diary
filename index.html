@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Supabase 주소는 아래 두 줄에 똑같이 넣어야 합니다. 첫 줄이 다르면 브라우저가 저장을 막습니다. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://YOUR-PROJECT.supabase.co">
+<meta name="supabase-url" content="https://YOUR-PROJECT.supabase.co">
+<meta name="supabase-key" content="YOUR-PUBLISHABLE-KEY">
+<meta name="referrer" content="no-referrer">
+<title>다이어리</title>
+<meta name="description" content="쓴 사람만 읽을 수 있는 웹 다이어리">
+<meta property="og:title" content="다이어리">
+<meta property="og:description" content="쓴 사람만 읽을 수 있는 웹 다이어리">
+<link rel="icon" href="design/icon.svg">
+<link rel="stylesheet" href="design/theme.css">
+<script src="vendor/supabase.js" defer></script>
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<noscript>이 다이어리는 자바스크립트를 켜야 쓸 수 있습니다.</noscript>
+
+<main id="landing" class="landing" hidden>
+  <div>
+    <h1>쓴 사람만<br>읽을 수 있는 다이어리</h1>
+    <p>글은 내 기기에서 잠근 뒤 저장합니다. 이 사이트를 만든 사람도 열어 볼 수 없습니다.</p>
+    <p class="actions">
+      <button type="button" data-auth="signup">시작하기</button>
+      <button type="button" class="quiet" data-auth="login">로그인</button>
+    </p>
+  </div>
+  <div class="page" inert aria-hidden="true">
+    <p class="month-title" id="preview-title"></p>
+    <div class="month" id="preview"></div>
+  </div>
+</main>
+
+<main id="auth" class="sheet" hidden>
+  <h1 id="auth-title"></h1>
+  <form id="auth-form">
+    <label>이메일 <input id="email" type="email" autocomplete="username" required></label>
+    <label>비밀번호 <input id="password" type="password" required aria-describedby="password-help"></label>
+    <p class="help signup-only" id="password-help">10자 이상으로 만드세요. 짧은 문장이면 외우기 쉽고 안전합니다.</p>
+    <label class="check signup-only"><input id="agree" type="checkbox"> <span>만 14세 이상이며 <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에 동의합니다</span></label>
+    <button id="auth-submit"></button>
+  </form>
+  <p class="links">
+    <button type="button" class="link" id="auth-switch"></button>
+    <button type="button" class="link login-only" id="forgot">비밀번호를 잊었어요</button>
+  </p>
+</main>
+
+<main id="reset" class="sheet" hidden>
+  <h1>비밀번호 바꾸기</h1>
+  <p>일기를 다시 열려면 가입할 때 받은 복구 코드가 필요합니다.</p>
+  <form id="reset-form">
+    <label>새 비밀번호 <input id="new-password" type="password" autocomplete="new-password" minlength="10" required></label>
+    <label>복구 코드 <input id="recovery" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"></label>
+    <button>비밀번호 바꾸기</button>
+  </form>
+  <p class="links"><button type="button" class="link" data-leave>복구 코드가 없어요</button></p>
+</main>
+
+<main id="diary" class="diary" hidden>
+  <section class="page" aria-label="달력">
+    <div class="month-head">
+      <button type="button" class="quiet" id="prev" aria-label="이전 달">‹</button>
+      <h1 class="month-title" id="month-title" aria-live="polite"></h1>
+      <button type="button" class="quiet" id="next" aria-label="다음 달">›</button>
+    </div>
+    <div class="month" id="month"></div>
+  </section>
+  <section class="page writing">
+    <h2><label for="editor" id="day-title"></label></h2>
+    <textarea id="editor" maxlength="20000" placeholder="오늘 있었던 일을 적어보세요" disabled></textarea>
+    <p id="save-status" class="help" role="status"></p>
+  </section>
+  <p class="links">
+    <button type="button" class="link" id="new-recovery">복구 코드 새로 받기</button>
+    <button type="button" class="link" id="logout">로그아웃</button>
+    <button type="button" class="link" data-leave>탈퇴하기</button>
+  </p>
+</main>
+
+<p id="notice" class="notice" role="alert"></p>
+<footer><a href="privacy.html">개인정보처리방침</a></footer>
+
+<dialog id="ask" aria-labelledby="ask-text">
+  <p id="ask-text"></p>
+  <form method="dialog" class="actions">
+    <button value="yes" id="ask-yes"></button>
+    <button value="no" class="quiet">취소</button>
+  </form>
+</dialog>
+
+<dialog id="recovery-dialog" aria-labelledby="recovery-title">
+  <h2 id="recovery-title">복구 코드를 적어두세요</h2>
+  <p>비밀번호를 잊었을 때 일기를 여는 유일한 방법입니다. 비밀번호와 이 코드를 모두 잃으면 운영자도 되살릴 수 없습니다.</p>
+  <p class="code" id="recovery-code"></p>
+  <form method="dialog" class="actions">
+    <button>적어뒀어요</button>
+    <button type="button" class="quiet" id="copy">복사</button>
+  </form>
+</dialog>
+</body>
+</html>
