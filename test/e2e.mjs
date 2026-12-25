@@ -34,7 +34,7 @@ const server = http.createServer(async (req, res) => {
   const path = new URL(req.url, site).pathname.replace(/\/$/, '/index.html').slice(1)
   try {
     let file = await readFile(new URL(path, root))
-    if (path === 'index.html') file = String(file).replace(/https:\/\/[\w-]+\.supabase\.co/g, site.slice(0, -1))
+    if (path === 'index.html') file = String(file).replace(/https:\/\/[\w-]+\.supabase\.co/g, site.slice(0, -1)).replace('"demo.js"', '"vendor/supabase.js"')
     res.writeHead(200, { 'content-type': types[path.split('.').pop()] ?? 'text/plain' }).end(file)
   } catch { res.writeHead(404).end() }
 }).listen(8787)

@@ -6,7 +6,7 @@
 
 1. **Supabase 프로젝트 만들기:** [supabase.com](https://supabase.com)에서 지역을 서울(Northeast Asia, Seoul)로 고릅니다.
 2. **저장소 만들기:** SQL Editor에 `supabase/schema.sql` 전체를 붙여넣고 실행합니다.
-3. **사이트에 연결하기:** `index.html` 위쪽에 있는 Supabase 주소 두 곳과 publishable key를 바꿉니다. secret key와 service_role key는 절대 넣지 않습니다.
+3. **사이트에 연결하기:** `index.html` 위쪽에 있는 Supabase 주소 두 곳과 publishable key를 바꿉니다. 같은 파일의 `demo.js`를 `vendor/supabase.js`로 바꾸고 `demo.js` 파일은 지웁니다. 그전까지는 글이 저장되지 않는 체험판입니다. secret key와 service_role key는 절대 넣지 않습니다.
 4. **주소 등록:** Authentication > URL Configuration의 Site URL과 Redirect URLs에 사이트 주소를 넣습니다.
 5. **메일 설정:** Authentication의 SMTP 설정에 메일 발송 서비스를 연결합니다. **연결하지 않으면 팀원 말고는 가입 확인 메일을 받지 못합니다.** 연결한 뒤 Rate Limits에서 시간당 메일 수도 올립니다.
 6. **공개하기:** GitHub의 Settings > Pages에서 `main` 브랜치의 `/ (root)`를 고릅니다.
@@ -33,7 +33,5 @@
 node --test test/crypto.test.mjs
 docker compose -f test/compose.yml up -d --wait && node test/e2e.mjs
 ```
-
-디자인만 눌러보는 미리보기는 `node test/preview.mjs <폴더>`로 만듭니다. 쓴 글은 저장되지 않습니다.
 
 두 번째 테스트는 실제 Supabase 로그인 서버와 API를 띄워, 서버로 가는 내용과 데이터베이스 전체에 일기 원문이 없는지 검사합니다. Docker와 Playwright가 필요합니다.
